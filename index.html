@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sultan Khan · Green Sky Hospitality</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #b8975a;
+      --gold-light: #d4b07a;
+      --gold-pale: #f0e0c0;
+      --deep: #0a1018;
+      --midnight: #0f1923;
+      --sky: #1a2e42;
+      --mist: #8fa8bb;
+      --cream: #f7f2ea;
+      --white: #ffffff;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Ambient background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 80%, rgba(26,46,66,0.7) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(184,151,90,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse 100% 100% at 50% 50%, #0d1a26 0%, #050c12 100%);
+      z-index: 0;
+    }
+
+    /* Subtle noise grain */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .card-wrap {
+      position: relative;
+      z-index: 1;
+      perspective: 1200px;
+      animation: fadeUp 1.2s cubic-bezier(0.22,1,0.36,1) forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px) rotateX(4deg); }
+      to   { opacity: 1; transform: translateY(0) rotateX(0deg); }
+    }
+
+    .card {
+      width: min(90vw, 680px);
+      background: linear-gradient(145deg, #14232e 0%, #0d1b26 40%, #0a1520 100%);
+      border: 1px solid rgba(184,151,90,0.25);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      box-shadow:
+        0 0 0 1px rgba(184,151,90,0.06),
+        0 40px 100px rgba(0,0,0,0.7),
+        0 0 80px rgba(184,151,90,0.05) inset;
+    }
+
+    /* Top gold rule */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+    }
+
+    /* Corner ornament top-right */
+    .ornament-tr, .ornament-bl {
+      position: absolute;
+      width: 60px; height: 60px;
+      pointer-events: none;
+    }
+    .ornament-tr {
+      top: 16px; right: 16px;
+      border-top: 1px solid rgba(184,151,90,0.35);
+      border-right: 1px solid rgba(184,151,90,0.35);
+    }
+    .ornament-bl {
+      bottom: 16px; left: 16px;
+      border-bottom: 1px solid rgba(184,151,90,0.35);
+      border-left: 1px solid rgba(184,151,90,0.35);
+    }
+
+    /* Sky horizon graphic */
+    .sky-horizon {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 180px;
+      background:
+        linear-gradient(180deg,
+          rgba(26,60,95,0.35) 0%,
+          rgba(15,35,55,0.2) 60%,
+          transparent 100%);
+      overflow: hidden;
+    }
+    .sky-horizon::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(184,151,90,0.15) 30%, rgba(184,151,90,0.15) 70%, transparent 100%);
+    }
+
+    /* Cityline silhouette */
+    .cityline {
+      position: absolute;
+      bottom: 0; left: 50%; transform: translateX(-50%);
+      opacity: 0.07;
+    }
+
+    .card-body {
+      padding: 52px 52px 48px;
+      position: relative;
+    }
+
+    /* Logo / Brand mark */
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 44px;
+      animation: slideIn 1s 0.3s cubic-bezier(0.22,1,0.36,1) forwards;
+      opacity: 0;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-16px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .logo-mark {
+      width: 44px; height: 44px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .logo-mark::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,151,90,0.15), transparent);
+    }
+    .logo-mark svg {
+      width: 20px; height: 20px;
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.5;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .brand-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--mist);
+      font-weight: 300;
+      opacity: 0.7;
+    }
+
+    /* Divider */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(184,151,90,0.5) 0%, rgba(184,151,90,0.1) 60%, transparent 100%);
+      margin-bottom: 36px;
+      animation: expandW 1s 0.5s ease forwards;
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+    @keyframes expandW {
+      to { transform: scaleX(1); }
+    }
+
+    /* Name section */
+    .name-section {
+      margin-bottom: 36px;
+      animation: slideIn 1s 0.5s cubic-bezier(0.22,1,0.36,1) forwards;
+      opacity: 0;
+    }
+    .name-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.7;
+      margin-bottom: 10px;
+    }
+    .person-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 6vw, 3.2rem);
+      font-weight: 300;
+      color: var(--white);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .person-name em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .person-title {
+      font-size: 0.62rem;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--mist);
+      font-weight: 400;
+    }
+
+    /* Location badge */
+    .location-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(184,151,90,0.08);
+      border: 1px solid rgba(184,151,90,0.2);
+      border-radius: 2px;
+      padding: 5px 14px 5px 10px;
+      margin-bottom: 40px;
+      animation: slideIn 1s 0.65s cubic-bezier(0.22,1,0.36,1) forwards;
+      opacity: 0;
+    }
+    .location-badge svg {
+      width: 11px; height: 11px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      flex-shrink: 0;
+    }
+    .location-badge span {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 300;
+    }
+
+    /* Contact grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid rgba(184,151,90,0.12);
+      border-radius: 3px;
+      overflow: hidden;
+      animation: slideIn 1s 0.8s cubic-bezier(0.22,1,0.36,1) forwards;
+      opacity: 0;
+    }
+
+    .contact-item {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border-right: 1px solid rgba(184,151,90,0.1);
+      border-bottom: 1px solid rgba(184,151,90,0.1);
+      transition: background 0.3s;
+      cursor: default;
+      text-decoration: none;
+    }
+    .contact-item:hover {
+      background: rgba(184,151,90,0.06);
+    }
+    .contact-item:nth-child(2), .contact-item:nth-child(4) {
+      border-right: none;
+    }
+    .contact-item:nth-child(3), .contact-item:nth-child(4) {
+      border-bottom: none;
+    }
+
+    .contact-flag {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 2px;
+    }
+    .flag-emoji {
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+    .contact-country {
+      font-size: 0.55rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .contact-icon {
+      width: 12px; height: 12px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      margin-bottom: 2px;
+    }
+    .contact-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--mist);
+      opacity: 0.6;
+    }
+    .contact-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      color: var(--cream);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      word-break: break-all;
+    }
+    .contact-value-sm {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      color: var(--cream);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      word-break: break-all;
+    }
+
+    /* Map location item spanning full width */
+    .contact-item-full {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 22px;
+      border-right: none;
+      border-bottom: none;
+    }
+    .contact-item-full .contact-icon {
+      width: 16px; height: 16px;
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+    .map-info {
+      display: flex; flex-direction: column; gap: 3px;
+    }
+
+    /* Bottom strip */
+    .card-foot {
+      padding: 14px 52px;
+      border-top: 1px solid rgba(184,151,90,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      animation: slideIn 1s 1s cubic-bezier(0.22,1,0.36,1) forwards;
+      opacity: 0;
+    }
+    .foot-text {
+      font-size: 0.5rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(143,168,187,0.4);
+      font-weight: 300;
+    }
+    .foot-dots {
+      display: flex; gap: 5px; align-items: center;
+    }
+    .dot {
+      width: 3px; height: 3px; border-radius: 50%;
+      background: rgba(184,151,90,0.3);
+    }
+    .dot.active {
+      background: var(--gold);
+      width: 4px; height: 4px;
+    }
+
+    /* Floating gold particles */
+    .particles {
+      position: fixed;
+      inset: 0; z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 2px; height: 2px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0;
+      animation: float linear infinite;
+    }
+    @keyframes float {
+      0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+      10%  { opacity: 0.4; }
+      90%  { opacity: 0.15; }
+      100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+    }
+
+    /* Footer buttons */
+    .foot-buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .foot-btn-wrap {
+      position: relative;
+    }
+
+    .foot-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px 8px 12px;
+      border-radius: 3px;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      user-select: none;
+    }
+    .foot-btn svg {
+      width: 14px; height: 14px;
+      flex-shrink: 0;
+    }
+
+    .call-btn {
+      background: rgba(184,151,90,0.12);
+      border: 1px solid rgba(184,151,90,0.35);
+      color: var(--gold-light);
+    }
+    .call-btn:hover, .call-btn.open {
+      background: rgba(184,151,90,0.22);
+      border-color: var(--gold);
+      color: var(--gold-pale);
+    }
+
+    .wa-btn {
+      background: rgba(37,211,102,0.1);
+      border: 1px solid rgba(37,211,102,0.3);
+      color: #4fda82;
+    }
+    .wa-btn:hover, .wa-btn.open {
+      background: rgba(37,211,102,0.2);
+      border-color: rgba(37,211,102,0.6);
+      color: #7aeaa4;
+    }
+
+    /* Dropdown */
+    .foot-dropdown {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 0;
+      background: #111e2a;
+      border: 1px solid rgba(184,151,90,0.25);
+      border-radius: 4px;
+      overflow: hidden;
+      min-width: 180px;
+      display: none;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+      z-index: 10;
+    }
+    .foot-dropdown.visible {
+      display: block;
+      animation: dropUp 0.2s cubic-bezier(0.22,1,0.36,1);
+    }
+    @keyframes dropUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .drop-item {
+      display: block;
+      padding: 11px 16px;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      text-decoration: none;
+      transition: background 0.2s;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+    }
+    .drop-item:last-child { border-bottom: none; }
+    .drop-item:hover { background: rgba(184,151,90,0.1); }
+
+    @media (max-width: 520px) {
+      .card-body { padding: 36px 28px 32px; }
+      .card-foot { padding: 14px 28px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-item { border-right: none !important; }
+      .contact-item:last-child { border-bottom: none; }
+      .contact-item:nth-child(3) { border-bottom: 1px solid rgba(184,151,90,0.1) !important; }
+      .contact-item-full { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="card-wrap">
+    <div class="card">
+      <div class="ornament-tr"></div>
+      <div class="ornament-bl"></div>
+
+      <div class="sky-horizon">
+        <!-- Dubai skyline silhouette -->
+        <svg class="cityline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 90" width="700" height="90" fill="white">
+          <rect x="0" y="70" width="700" height="20"/>
+          <!-- buildings -->
+          <rect x="30" y="55" width="18" height="15"/>
+          <rect x="55" y="42" width="14" height="28"/>
+          <rect x="75" y="50" width="22" height="20"/>
+          <rect x="102" y="35" width="10" height="35"/>
+          <rect x="117" y="58" width="20" height="12"/>
+          <rect x="145" y="30" width="8" height="40"/>
+          <rect x="158" y="48" width="24" height="22"/>
+          <rect x="188" y="22" width="6" height="48"/>
+          <!-- Burj Khalifa-ish -->
+          <polygon points="210,0 214,0 216,15 218,20 220,70 208,70 210,20 212,15"/>
+          <rect x="200" y="62" width="30" height="8"/>
+          <rect x="225" y="50" width="18" height="20"/>
+          <rect x="248" y="38" width="14" height="32"/>
+          <rect x="267" y="55" width="20" height="15"/>
+          <rect x="292" y="45" width="10" height="25"/>
+          <rect x="306" y="58" width="22" height="12"/>
+          <rect x="334" y="40" width="16" height="30"/>
+          <rect x="356" y="52" width="18" height="18"/>
+          <rect x="380" y="36" width="12" height="34"/>
+          <rect x="398" y="60" width="20" height="10"/>
+          <rect x="424" y="44" width="14" height="26"/>
+          <rect x="444" y="56" width="22" height="14"/>
+          <rect x="472" y="32" width="10" height="38"/>
+          <rect x="488" y="48" width="20" height="22"/>
+          <rect x="514" y="62" width="16" height="8"/>
+          <rect x="536" y="40" width="12" height="30"/>
+          <rect x="554" y="54" width="20" height="16"/>
+          <rect x="580" y="46" width="18" height="24"/>
+          <rect x="604" y="60" width="14" height="10"/>
+          <rect x="624" y="38" width="10" height="32"/>
+          <rect x="640" y="52" width="22" height="18"/>
+          <rect x="668" y="44" width="16" height="26"/>
+        </svg>
+      </div>
+
+      <div class="card-body">
+        <!-- Brand -->
+        <div class="brand-row">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3 C8 3, 3 7, 3 12 C3 17, 7 21, 12 21 C17 21, 21 17, 21 12" stroke-linecap="round"/>
+              <path d="M15 3.5 Q18 6, 20.5 9" stroke-linecap="round"/>
+              <path d="M9 9 L12 6 L15 9 L12 18 Z" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">Green Sky Hospitality</div>
+            <div class="brand-sub">Dubai · United Arab Emirates</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Person -->
+        <div class="name-section">
+          <div class="name-label">Executive Representative</div>
+          <div class="person-name"><em>Sultan</em> Khan</div>
+          <div class="person-title">Director</div>
+        </div>
+
+        <!-- Location badge -->
+        <div class="location-badge">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+          <span>Dubai, United Arab Emirates</span>
+        </div>
+
+        <!-- Contact grid -->
+        <div class="contact-grid">
+
+          <!-- India Phone -->
+          <a class="contact-item" href="https://wa.me/919619370749" target="_blank" rel="noopener">
+            <div class="contact-flag">
+              <span class="flag-emoji">🇮🇳</span>
+              <span class="contact-country">India</span>
+            </div>
+            <div class="contact-label">Mobile</div>
+            <div class="contact-value-sm">+91 96193 70749</div>
+          </a>
+
+          <!-- UAE Phone -->
+          <a class="contact-item" href="https://wa.me/971523061119" target="_blank" rel="noopener">
+            <div class="contact-flag">
+              <span class="flag-emoji">🇦🇪</span>
+              <span class="contact-country">UAE</span>
+            </div>
+            <div class="contact-label">Mobile</div>
+            <div class="contact-value-sm">+971 52 306 1119</div>
+          </a>
+
+          <!-- Full-width: location -->
+          <a class="contact-item contact-item-full" href="https://maps.google.com/?q=Dubai,UAE" target="_blank" rel="noopener">
+            <svg class="contact-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+            <div class="map-info">
+              <div class="contact-label">Headquarters</div>
+              <div class="contact-value">Dubai, United Arab Emirates</div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <div class="foot-buttons">
+          <!-- Call button -->
+          <div class="foot-btn-wrap" id="callWrap">
+            <a class="foot-btn call-btn" id="callToggle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/>
+              </svg>
+              <span>Call</span>
+            </a>
+            <div class="foot-dropdown" id="callDropdown">
+              <a href="tel:+919619370749" class="drop-item">🇮🇳 +91 96193 70749</a>
+              <a href="tel:+971523061119" class="drop-item">🇦🇪 +971 52 306 1119</a>
+            </div>
+          </div>
+
+          <!-- WhatsApp button -->
+          <div class="foot-btn-wrap" id="waWrap">
+            <a class="foot-btn wa-btn" id="waToggle">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.532 5.852L.057 23.526a.5.5 0 00.61.637l5.842-1.53A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 01-5.001-1.374l-.36-.214-3.716.974.991-3.624-.235-.373A9.789 9.789 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+            <div class="foot-dropdown" id="waDropdown">
+              <a href="https://wa.me/919619370749" target="_blank" rel="noopener" class="drop-item">🇮🇳 +91 96193 70749</a>
+              <a href="https://wa.me/971523061119" target="_blank" rel="noopener" class="drop-item">🇦🇪 +971 52 306 1119</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="foot-dots">
+          <div class="dot"></div>
+          <div class="dot active"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Generate floating particles
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (8 + Math.random() * 14) + 's';
+      p.style.animationDelay = (Math.random() * 12) + 's';
+      p.style.opacity = 0;
+      p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+      container.appendChild(p);
+    }
+
+    // Dropdown toggles
+    function setupDropdown(toggleId, dropdownId) {
+      const toggle = document.getElementById(toggleId);
+      const dropdown = document.getElementById(dropdownId);
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = dropdown.classList.contains('visible');
+        document.querySelectorAll('.foot-dropdown').forEach(d => d.classList.remove('visible'));
+        document.querySelectorAll('.foot-btn').forEach(b => b.classList.remove('open'));
+        if (!isOpen) {
+          dropdown.classList.add('visible');
+          toggle.classList.add('open');
+        }
+      });
+    }
+    setupDropdown('callToggle', 'callDropdown');
+    setupDropdown('waToggle', 'waDropdown');
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.foot-dropdown').forEach(d => d.classList.remove('visible'));
+      document.querySelectorAll('.foot-btn').forEach(b => b.classList.remove('open'));
+    });
+
+    // Subtle card tilt on mouse move
+    const card = document.querySelector('.card-wrap');
+    document.addEventListener('mousemove', (e) => {
+      const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+      const dx = (e.clientX - cx) / cx;
+      const dy = (e.clientY - cy) / cy;
+      card.style.transform = `rotateY(${dx * 4}deg) rotateX(${-dy * 3}deg)`;
+    });
+    document.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  </script>
+</body>
+</html>
